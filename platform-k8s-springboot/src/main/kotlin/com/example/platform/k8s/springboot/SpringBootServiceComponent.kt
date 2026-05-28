@@ -167,7 +167,7 @@ class SpringBootServiceComponent(
                     EnvFromSourceArgs.builder()
                         .configMapRef(
                             ConfigMapEnvSourceArgs.builder()
-                                .name(cm.metadata().name())
+                                .name(Naming.configMapName(appName))
                                 .build()
                         )
                         .build()
@@ -346,14 +346,14 @@ class SpringBootServiceComponent(
             childOpts,
         )
 
-        serviceName = service.metadata().name()
+        serviceName = Output.of(Naming.serviceName(appName))
         internalUrl = Output.format("http://%s:%s", serviceName, args.servicePort.toString())
 
         registerOutputs(
             mapOf(
                 "serviceName"    to serviceName,
                 "internalUrl"    to internalUrl,
-                "deploymentName" to deployment.metadata().name(),
+                "deploymentName" to Output.of(Naming.deploymentName(appName)),
             )
         )
     }

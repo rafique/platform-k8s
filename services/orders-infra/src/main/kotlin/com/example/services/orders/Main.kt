@@ -3,6 +3,7 @@ package com.example.services.orders
 import com.example.platform.k8s.springboot.SpringBootServiceArgs
 import com.example.platform.k8s.springboot.SpringBootServiceComponent
 import com.example.platform.k8s.core.ResourceDefaults
+import com.pulumi.core.Output
 import com.pulumi.Pulumi
 import com.pulumi.kubernetes.core.v1.Namespace
 import com.pulumi.kubernetes.core.v1.NamespaceArgs
@@ -33,7 +34,7 @@ fun main() {
         val orders = SpringBootServiceComponent(
             name = "orders",
             args = SpringBootServiceArgs(
-                namespace  = ns.metadata().name(),
+                namespace  = Output.of("apps"),
                 image      = "registry.example.com/orders:2.1.0",
                 appName    = "orders",
                 partOf     = "commerce",
